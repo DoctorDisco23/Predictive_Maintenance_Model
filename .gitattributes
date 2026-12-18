@@ -1,0 +1,7 @@
+# Check out the preserved dataset as LF on every platform.
+/navalplantmaintenance.csv text eol=lf
+
+# Preserve the verified M3.2 files byte for byte.
+/research_framework/** -text
+
+*.zip binary
