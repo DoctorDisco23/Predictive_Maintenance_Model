@@ -32,9 +32,9 @@ Existing components may be retained where technically justified. Existing functi
 
 ## Current Authorised Scope
 
-M2.2–M2.3 only. Verify the migration baseline, create the local data foundation branch, document the verified dataset provenance, implement and test the shared schema, loader and profiler, and run the existing M3.2 tests in an isolated project-local environment. Record validation results and create local milestone commits.
+M2.4 only. Verify the development baseline and preservation branch, define the experimental protocol, implement deterministic dataset partitions and manifest checks, run all dataset and M3.2 tests in the existing project-local environment, and record the specification and validation in local commits.
 
-Preserve the migration branch, original dataset, original workspace, preservation backup, existing M3.2 assertions and legacy source. Install minimal dependencies only in the project-local environment, with approval where required. Do not train models, implement physical simulation or prognostics, change the demonstrations, publish, push, merge, rewrite history, create remote tags or open pull requests. Subsequent milestones require explicit authorisation.
+Preserve the migration branch, original dataset, original workspace, preservation backup, existing M3.2 framework and legacy source. Do not fit preprocessing, train models, optimise hyperparameters, implement or calibrate physical simulation, publish, push, merge, rewrite history, create remote tags or open pull requests. Subsequent milestones require explicit authorisation.
 
 ## Future Development
 
