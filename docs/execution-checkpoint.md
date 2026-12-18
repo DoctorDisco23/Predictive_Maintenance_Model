@@ -1,0 +1,7 @@
+# Execution checkpoint
+
+M2.6 baseline implementation and synthetic regression checks are complete. See the M2.6 commit immediately following 8f5af4a5c83ada71e17815f40a6d592221b0f625 in local history and the execution log. The current branch is development/m2-data-foundation. The README whitespace edit is unrelated and remains uncommitted.
+
+No M2.7 experiment plan or selection registry has been created, and no official benchmark fits or prediction artifacts exist. M2.7A, M2.7B, M2.7C and M2.8 remain pending. The frozen protocol, dataset and preservation branch were checked during M2.6. Exact SHA-256 for the data is de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6. The preservation branch is 0e64a6400585ae295cd850924fdbdece8a7d72f3.
+
+Before resuming, inspect `git status --short --branch`, `git log -3 --oneline`, and `Get-FileHash navalplantmaintenance.csv`. Preserve the README edit. Evaluate whether the current benchmark runner and its isolation tests satisfy all M2.5 gates before creating an M2.7 plan. In particular, independently review final-test authorisation, official manifest validation at the execution boundary, and artifact integrity. Estimate the 90-minute budget from representative full-sized synthetic workloads. Only then freeze and commit the M2.7A plan before official validation fitting. The current small timing sample cannot establish full-plan runtime.

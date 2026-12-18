@@ -44,6 +44,11 @@ def config_check(cfg, manifest):
         raise ValueError("Invalid mode or seed")
     if not all(isinstance(cfg[k], str) and cfg[k] for k in ("experiment","estimator")) or not isinstance(cfg["parameters"],dict):
         raise ValueError("Invalid estimator or experiment")
+    if cfg["estimator"] in ("B0", "B1", "B2", "B3", "B4", "B5", "B6"):
+        from .baselines import PREPROCESS, check_parameters
+        check_parameters(cfg["estimator"], cfg["parameters"], cfg["seed"])
+        if cfg["preprocessing"] != PREPROCESS[cfg["estimator"]]:
+            raise ValueError("Preprocessing differs from the frozen estimator configuration")
     folds = [f for f in manifest["folds"] if f["id"] == cfg["fold"]]
     if len(folds) != 1:
         raise ValueError("Unknown fold")
