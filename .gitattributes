@@ -4,4 +4,7 @@
 # Preserve the verified M3.2 files byte for byte.
 /research_framework/** -text
 
+# Keep legacy Python blobs identical to the baseline.
+/legacy/python/*.py -text
+
 *.zip binary
