@@ -6,6 +6,8 @@ Estimate propulsion component condition across operating regimes and assess whet
 
 ## Current implementation
 
+The benchmark engine supports synthetic evaluation and official dry runs under the [frozen protocol](experimental-protocol.md). The [execution log](m2-execution-log.md) records subsequent milestone gates.
+
 The legacy Python code defines a compressor condition regressor using 16 inputs, a random row split and SHAP feature attribution. It also contains maintenance-text parsing, rule-based sensor mapping and a terminal demonstration. SHAP describes the model's attribution for a prediction. The dashboard generates demonstration telemetry locally. M3.2 contains a provisional parameter configuration and schema, unit and provenance validation code with tests. M1.3 checked source and data integrity by inspection and hashes.
 
 M2.1 identified the preserved data as UCI 316 by matching the official payload's SHA-256. M2.2 added the canonical schema, strict-by-default loader and grid profiler. M2.3 executed the existing M3.2 tests. See the [validation record](data-foundation.md) for the scope and results. Legacy benchmark claims remain unverified.

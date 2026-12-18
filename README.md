@@ -1,5 +1,7 @@
 # Naval Propulsion Predictive Maintenance Research
 
+See the [benchmark infrastructure](docs/benchmark-infrastructure.md) and [execution log](docs/m2-execution-log.md) for the statistical reference study.
+
 This repository preserves a static condition-estimation prototype, legacy demonstrations and M3.2 parameter infrastructure for future propulsion modelling and diagnostic research.
 
 | Area | Current implementation |

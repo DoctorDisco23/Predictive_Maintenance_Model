@@ -32,9 +32,9 @@ Existing components may be retained where technically justified. Existing functi
 
 ## Current Authorised Scope
 
-M2.4 only. Verify the development baseline and preservation branch, define the experimental protocol, implement deterministic dataset partitions and manifest checks, run all dataset and M3.2 tests in the existing project-local environment, and record the specification and validation in local commits.
+M2.5 through M2.8 are authorised sequentially under the milestone gates. M2.5 permits synthetic fitting and official dry runs. M2.6 permits synthetic estimator validation. Freeze the plan before validation-only official fitting. Freeze and commit selected configurations before final-test evaluation. Stop on the specified integrity, leakage, scientific or budget failures. M3 requires new human engineering authorisation.
 
-Preserve the migration branch, original dataset, original workspace, preservation backup, existing M3.2 framework and legacy source. Do not fit preprocessing, train models, optimise hyperparameters, implement or calibrate physical simulation, publish, push, merge, rewrite history, create remote tags or open pull requests. Subsequent milestones require explicit authorisation.
+Preserve the migration branch, original dataset, original workspace, preservation backup, frozen protocol, existing M3.2 framework and legacy source. Fit statistical estimators and preprocessing on training rows only within the authorised stage. Do not implement or calibrate physical simulation, publish, push, merge, rewrite history, create remote tags or open pull requests.
 
 ## Future Development
 
