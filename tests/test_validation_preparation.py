@@ -113,7 +113,7 @@ def test_execute_resume_keeps_environment_and_skips_completed(execution_fixture,
 def test_cumulative_budget_exhausted_before_fit(execution_fixture, monkeypatch, capsys):
     v, args, data, manifest, cfg, identity, clock = execution_fixture
     v.publish(v.ROOT / "budget" / "1.json",
-              {"state": "closed", "identity": identity, "seconds": 5399})
+              {"state": "closed", "identity": identity, "seconds": 10799})
     ticks = iter([0., 2., 3.])
     monkeypatch.setattr(v.time, "monotonic", lambda: next(ticks))
     monkeypatch.setattr(v, "Baseline", lambda *args: pytest.fail("Budget exhausted"))

@@ -38,7 +38,7 @@ def plan(manifests_by_protocol):
             "seed": SEED, "validation_runs": 588, "final_runs": 147,
             "secondary_policies": ["Without constants", "Without propeller duplicate", "Context-aware", "Context-excluded"],
             "secondary_families": ["B2", "B4", "B5"],
-            "execution": {"workers": 1, "threads": 1, "budget_seconds": 5400,
+            "execution": {"workers": 1, "threads": 1, "budget_seconds": 10800,
                           "budget_scope": "cumulative; interrupted invocation conservatively exhausts budget",
                           "failure": "record and stop; preserve completed records"}}
 
@@ -165,7 +165,7 @@ def execute(args, ms, expected, dataset, configs, identity):
         consumed += entry["seconds"]
     reservation = None
     if args.action == "run":
-        if consumed >= 5400:
+        if consumed >= 10800:
             print("Cumulative budget exhausted")
             return
         budget.mkdir(parents=True, exist_ok=True)
@@ -182,7 +182,7 @@ def execute(args, ms, expected, dataset, configs, identity):
                 record = read(path)
                 verify_record(record, cfg, manifest, dataset, identity)
             elif args.action == "run":
-                if stop or consumed + time.monotonic() - start >= 5400:
+                if stop or consumed + time.monotonic() - start >= 10800:
                     print("Invocation budget exhausted or interruption requested; completed artifacts retained.")
                     break
                 try:

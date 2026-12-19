@@ -13,3 +13,35 @@ python -m naval_benchmark.validation inspect --revision COMMIT_HASH
 
 Before official fitting, an operator must approve the synthetic timing budget and review the estimated study cost. Run progress, run and select commands as documented. Preserve the README edit and all artifact/budget records. Do not enable final-test execution. M2.7A execution, registry freezing, M2.7B, analysis and closure remain pending.
 Final gate: full regression collected 121 and passed 121, with zero failures, skips or reported warnings. pip check passed. Dataset hash, preservation branch and protected files matched their baseline.
+
+Full-size synthetic timing completed on the frozen d6ac46bb93a14c49e89d5ecb42d197e826377b8a implementation. Evidence is artifacts/synthetic-timing-0c6759bec63f48e49cf0575a9977585c/timing.json (ignored, retained). Command: .venv/validation/Scripts/python.exe -B -m naval_benchmark.timing. Measured command wall time 191.263 seconds, 17 sampled fits, 10,593 training rows, 2,340 prediction rows, 16 predictors and one compute thread. Sampled per-candidate totals: B0 0.242s, B1 0.237s, B2 0.373–0.455s, B3 0.430–0.553s, B4 0.604–0.680s, B5 41.313–69.161s and B6 1.109–2.939s.
+
+The existing conservative estimator projects 6,483.587 seconds (108.06 minutes) for 588 validation candidates, including sampled preprocessing, fit, prediction and simple artifact publication. RF contributes 96.83 minutes. A configuration-aware RF approximation assigns 41.313/69.161/63.938/69.161s to the four configurations (the unsampled depth-12 leaf-1 candidate conservatively uses the observed maximum), yielding about 85.25 RF minutes and roughly 96.5 validation minutes with conservative costs for other families. These are extrapolations at the largest training size, not official runtimes or confidence bounds. Real grid targets, smaller folds and unsampled configurations can materially change costs. Full benchmark metrics, identity checks, repeated provenance and larger result serialization are additional overhead. An illustrative 10–25 percent contingency raises the conservative validation projection to 119–135 minutes; this allowance is a planning assumption. The 147 final fits would add roughly 26 minutes under worst sampled per-family costs before further overhead.
+
+NO-GO for the unchanged cumulative 90-minute validation-plus-final budget. The smallest non-methodological adjustment is operator approval of a larger compute budget, provisionally 180 minutes for primary validation plus final evaluation, subject to measured runtime monitoring. This changes no estimator grid or split. No adjustment has been implemented. The 69.161-second largest sampled candidate illustrates active-fit overrun risk; it is not a hard maximum. No official fitting, selection or final-test execution occurred. README modification preserved.
+
+## Approved budget amendment and operator execution
+The operator approved a cumulative primary-study budget of 180 minutes (10,800 seconds), replacing 90 minutes. Only the budget was amended. Future final-test execution must consume the same primary-study allowance; it remains disabled. Existing budget records must be retained. No official fitting was executed for this amendment.
+
+Copy these commands into PowerShell from the repository root after the amendment commit:
+
+```powershell
+Set-Location 'C:\Engineering\01_Active_Projects\Predictive_Maintenance_Model'
+& .\.venv\validation\Scripts\Activate.ps1
+$python = ".\.venv\validation\Scripts\python.exe"
+$revision = git log -1 --format=%H -- naval_benchmark/validation.py
+if ((git rev-parse HEAD) -ne $revision) { throw "Use the frozen amendment revision" }
+if ((git branch --show-current) -ne "development/m2-data-foundation") { throw "Wrong branch" }
+if ((git rev-parse migration/preserve-local-baseline) -ne "0e64a6400585ae295cd850924fdbdece8a7d72f3") { throw "Preservation mismatch" }
+if ((Get-FileHash navalplantmaintenance.csv).Hash -ne "DE0EA69DA1EFAAB8B9655FFED828547D10DD68C1FB8C6E0163E6A988DEF393A6") { throw "Dataset mismatch" }
+& $python -B -m naval_benchmark.validation inspect --revision $revision
+if ($LASTEXITCODE) { throw "Frozen plan verification failed" }
+& $python -B -m naval_benchmark.validation run --revision $revision
+if ($LASTEXITCODE) { throw "Execution stopped with an error; preserve artifacts" }
+& $python -B -m naval_benchmark.validation progress --revision $revision
+if ($LASTEXITCODE) { throw "Artifact verification failed" }
+```
+
+The runner tolerates the unrelated README edit while rejecting changes in execution source, plan or dependency pins. Record $revision and reuse it verbatim across sessions. For safe interruption, press Ctrl+C once and wait for the current candidate and budget reservation to close. Resume using the identical run command. Do not delete or reset budget records. An active fit may exceed the remaining allowance.
+
+Progress verifies reusable artifacts and prints a count. Completion requires exactly 588/588, exit code zero, and no unresolved failure records. Budget exhaustion exits normally with an incomplete count, so exit code alone is insufficient. Run and selection use a shared exclusive lock. An abandoned lock or open reservation requires manual review before recovery; preserve both and stop. Automatic recovery is limited to cleanly interrupted invocations. Corruption, identity mismatch or partial publication must be reviewed, never overwritten. These commands do not select configurations or enable final tests.
