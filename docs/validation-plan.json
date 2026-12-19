@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "dataset_sha256": "de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6",
+  "protocol_version": "1.0.0",
+  "manifests": {
+    "random-row": {
+      "sha256": "321deb69544901e8572d5d5042b0af6637176188ee2108adf801fef3112a9924",
+      "folds": [
+        "row"
+      ]
+    },
+    "operating-point": {
+      "sha256": "19c85f522c6d37d4e0250a347b9cd880abbca32a7daa69499818a350942c06f6",
+      "folds": [
+        "3kn",
+        "6kn",
+        "9kn",
+        "12kn",
+        "15kn",
+        "18kn",
+        "21kn",
+        "24kn",
+        "27kn"
+      ]
+    },
+    "condition-pair": {
+      "sha256": "07be252eefa67e53aee82b974f0dbecb9bc43232ba55fa42cf022a7849d6d99f",
+      "folds": [
+        "bucket-0",
+        "bucket-1",
+        "bucket-2",
+        "bucket-3",
+        "bucket-4"
+      ]
+    },
+    "blocked-region": {
+      "sha256": "059f4e0e6d7387a987ae39e3518f06427a0e459230149747eab0f36f38202ef6",
+      "folds": [
+        "compressor-interior",
+        "compressor-low",
+        "turbine-interior",
+        "turbine-low",
+        "joint-interior",
+        "joint-low"
+      ]
+    }
+  },
+  "families": {
+    "B0": [
+      {}
+    ],
+    "B1": [
+      {}
+    ],
+    "B2": [
+      {
+        "alpha": 10.0
+      },
+      {
+        "alpha": 1.0
+      },
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 0.001
+      }
+    ],
+    "B3": [
+      {
+        "degree": 2,
+        "alpha": 10.0
+      },
+      {
+        "degree": 2,
+        "alpha": 1.0
+      },
+      {
+        "degree": 2,
+        "alpha": 0.1
+      },
+      {
+        "degree": 2,
+        "alpha": 0.001
+      }
+    ],
+    "B4": [
+      {
+        "n_neighbors": 21,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 21,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 9,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 9,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 3,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 3,
+        "weights": "distance"
+      }
+    ],
+    "B5": [
+      {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_leaf": 4
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_leaf": 1
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 4
+      },
+      {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1
+      }
+    ],
+    "B6": [
+      {
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.05
+      },
+      {
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1
+      },
+      {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.05
+      },
+      {
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.1
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.05
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.1
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.05
+      },
+      {
+        "max_iter": 200,
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.1
+      }
+    ]
+  },
+  "preprocessing": {
+    "B0": "identity",
+    "B1": "identity",
+    "B2": "standardise",
+    "B3": "standardise",
+    "B4": "standardise",
+    "B5": "identity",
+    "B6": "identity"
+  },
+  "feature_policy": "Published",
+  "selection": "0.5*(MAE_kMc/0.050+MAE_kMt/0.025)",
+  "tie_break": "first frozen grid candidate within 1e-12 of minimum",
+  "seed": 316,
+  "validation_runs": 588,
+  "final_runs": 147,
+  "secondary_policies": [
+    "Without constants",
+    "Without propeller duplicate",
+    "Context-aware",
+    "Context-excluded"
+  ],
+  "secondary_families": [
+    "B2",
+    "B4",
+    "B5"
+  ],
+  "execution": {
+    "workers": 1,
+    "threads": 1,
+    "budget_seconds": 5400,
+    "budget_scope": "cumulative; interrupted invocation conservatively exhausts budget",
+    "failure": "record and stop; preserve completed records"
+  }
+}

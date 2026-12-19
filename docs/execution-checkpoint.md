@@ -1,7 +1,15 @@
-# Execution checkpoint
+﻿# Execution checkpoint
 
-M2.6 baseline implementation and synthetic regression checks are complete. See the M2.6 commit immediately following 8f5af4a5c83ada71e17815f40a6d592221b0f625 in local history and the execution log. The current branch is development/m2-data-foundation. The README whitespace edit is unrelated and remains uncommitted.
+M2.7A.1 preparation is ready for its final verification and dedicated local commit. Starting HEAD was 46cff0f2bc4f745f085c613b47effeb0eda424cf on development/m2-data-foundation. The unrelated README whitespace edit remains unstaged.
 
-No M2.7 experiment plan or selection registry has been created, and no official benchmark fits or prediction artifacts exist. M2.7A, M2.7B, M2.7C and M2.8 remain pending. The frozen protocol, dataset and preservation branch were checked during M2.6. Exact SHA-256 for the data is de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6. The preservation branch is 0e64a6400585ae295cd850924fdbdece8a7d72f3.
+The plan defines 588 validation fits across 21 folds and seven families, with 147 eventual selected configurations. No official fits or final-test experiments have occurred. The engine rejects final-test execution even with its legacy authorisation flag.
 
-Before resuming, inspect `git status --short --branch`, `git log -3 --oneline`, and `Get-FileHash navalplantmaintenance.csv`. Preserve the README edit. Evaluate whether the current benchmark runner and its isolation tests satisfy all M2.5 gates before creating an M2.7 plan. In particular, independently review final-test authorisation, official manifest validation at the execution boundary, and artifact integrity. Estimate the 90-minute budget from representative full-sized synthetic workloads. Only then freeze and commit the M2.7A plan before official validation fitting. The current small timing sample cannot establish full-plan runtime.
+Frozen execution uses the operator-supplied commit hash after this preparation commit, exact installed package versions and Python version. Artifacts bind these identities plus the dataset and candidate configuration. Execution and selection share one exclusive lock. Controlled-clock tests cover cumulative exhaustion, restart without refitting, interrupted reservation rejection and environment mismatch. Abrupt termination conservatively blocks automatic resumption. An active fit may exceed the remaining budget. Budget records must be preserved.
+
+Targeted preparation tests passed 12/12. The independent reviewer confirmed the identity-variable correction and found no additional blocking findings in the reviewed mechanisms. The contention test uses nested lock acquisition. Full-size synthetic timing remains an operator action, with commands in benchmark-infrastructure.md. The earlier smoke used 40 training rows and B0 only.
+
+After the dedicated preparation commit, record its full hash and use it for every invocation. Inspect with:
+python -m naval_benchmark.validation inspect --revision COMMIT_HASH
+
+Before official fitting, an operator must approve the synthetic timing budget and review the estimated study cost. Run progress, run and select commands as documented. Preserve the README edit and all artifact/budget records. Do not enable final-test execution. M2.7A execution, registry freezing, M2.7B, analysis and closure remain pending.
+Final gate: full regression collected 121 and passed 121, with zero failures, skips or reported warnings. pip check passed. Dataset hash, preservation branch and protected files matched their baseline.
