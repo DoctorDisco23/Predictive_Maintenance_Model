@@ -1,0 +1,2253 @@
+{
+  "version": "1.0.0",
+  "study": "m3-level0-conditional-descriptive-only",
+  "date": "2026-12-19",
+  "implementation_revision": "d7258f10ad0cce0a7d66c8e15920ede109f7a1ba",
+  "starting_revision": "42754fd713248fc4374ebcc7d7af6e7e381844f9",
+  "preservation_revision": "0e64a6400585ae295cd850924fdbdece8a7d72f3",
+  "source_sha256": {
+    "docs/m3-physical-contract-v1.md": "34ca8bdd7d266a147f81aee81793d0912c4fd73b5b9b75925ecd673f48048013",
+    "docs/m3-physics-feature-spec-v1.md": "49fc970bd429df032fa7f2746a148d629a74340f44cf8e167c94034058bf0c1b",
+    "docs/m3-source-resolution-v1.md": "043c978cdedf9003363570d97a9380311a68c13909956b166d57d267118e1d67",
+    "matlab/m3_level0/+m3l0/calculate.m": "275a6d0ac9a1d07cbe6f3dca5f4c1b0a666c381f7921692803466664ac0c0dd4",
+    "matlab/m3_level0/+m3l0/convert.m": "3e9a3583cb1c33a179608be8ce673ea5413858231face8d637c4891aab878f6b",
+    "matlab/m3_level0/+m3l0/validate_scenario.m": "166540ba65c1502aaa4995c3ebfba312448f2a2ced32a7b4a79d39eb5da98651",
+    "matlab/m3_level0/+m3l0/write_json_new.m": "c1f6762cd85ed0335acd1415c4e28187adcc545a16a48fdd7737fa75a80524e7",
+    "matlab/m3_level0/measurement-contract-v1.json": "1039fab5a1cd7b4fab2de068dc50f19262c0a99a8e43fe87a3bcb6c39fc07d4a",
+    "matlab/m3_level0/run_level0.m": "024d049b41ffcedba58c73e5ac161c73a69b226dee033b30b9b69555f58063ca",
+    "matlab/m3_level0/scenarios-v1.json": "9b847fe009d2de43b843b92c339d2922abfe26dcc7f56243e0ad45c85055555e",
+    "matlab/m3_level0/tests/test_level0.m": "ba4a0ac597965a4482d2f29f09ffac80962eb06b62046095c9632cc73e39046c",
+    "scripts/m3_level0_interchange.py": "5a595587080a9d7904d7d4130f37a158e77810df7c2c77dcbc25b0c4c6164ee8",
+    "tests/test_m3_level0_interchange.py": "3ef41782d83c78ea41b22195f04c0c391246cc2c85734eafd55bc833b8a9263b"
+  },
+  "artifact_sha256": {
+    "artifacts/m3-level0-v1-d365f84ce341498cbee4e63fd1ec2a79/input.json": "f34e4f36d0bc7b13188082efec7519d7b095afb47060c3090687e93d6f2fab94",
+    "artifacts/m3-level0-v1-d365f84ce341498cbee4e63fd1ec2a79/matlab-verification.json": "a04f5fa7db8357ac165bd67d6a388ac7fb03c2d31f00e88ce9eabc4e02b3af1b",
+    "artifacts/m3-level0-v1-d365f84ce341498cbee4e63fd1ec2a79/calculation/summary.json": "ad9a64cde1d9e19d4e7aad663ee964b0fcca718821fc4c63b370abc591b20953",
+    "artifacts/m3-level0-v1-d365f84ce341498cbee4e63fd1ec2a79/calculation/interchange-result.json": "1cd72b3d817ab71e240530d15a9dec61bbdf8292fe8ecc3a24c05527150f532e"
+  },
+  "python_version": "3.13.11 (tags/v3.13.11:6278944, Dec  5 2025, 16:26:58) [MSC v.1944 64 bit (AMD64)]",
+  "matlab_verification": {
+    "matlab_version": "24.1.0.3303086 (R2024a) Update 9",
+    "test_count": 12,
+    "passed": 12,
+    "failed": 0,
+    "incomplete": 0
+  },
+  "python_regression": {
+    "collected": 128,
+    "passed": 128,
+    "failed": 0,
+    "warnings": 1,
+    "warning": "existing runpy pre-import warning from test_module_entrypoint_uses_canonical_module",
+    "wall_seconds": 25.53,
+    "command": ".venv/validation/Scripts/python.exe -B -m pytest -p no:cacheprovider -ra tests research_framework/tests/m3"
+  },
+  "interchange_verification": {
+    "status": "passed",
+    "hand_reference_quantities": 9,
+    "scenarios": 12,
+    "rows": 11934
+  },
+  "preservation_audit": {
+    "m2_inventory_entries": 771,
+    "mismatches": 0,
+    "method": "presence and SHA-256 comparison only; not experiment execution"
+  },
+  "source_limitations": "R5 author-uploaded OCR accessible; PDF unavailable; exact-release unit/station/map and licence questions unresolved",
+  "claim_limit": "mathematical verification and exploratory complete-grid consistency descriptions, no plant validation, official fitting, calibration or target-dependent selection",
+  "matlab_summary": {
+    "version": "1.0.0",
+    "dataset_sha256": "de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6",
+    "row_count": 11934,
+    "matlab_version": "24.1.0.3303086 (R2024a) Update 9",
+    "scope": "exploratory_complete_grid_descriptions_no_fitting_no_plant_validation",
+    "undefined_encoding": "JSON null; per-quantity reason and invalid counts retained",
+    "scenarios": [
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__raw_Nm__absolute_bar__total_assumed",
+          "temperature": "raw_K",
+          "torque": "raw_Nm",
+          "pressure": "absolute_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 5.839679358717435,
+            "maximum": 23.18637274549098,
+            "mean": 12.321766794860046,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 476.8269285649445,
+            "maximum": 707.0644559413383,
+            "mean": 579.2309246916659,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.7283275293843238,
+            "maximum": 0.8737414269741531,
+            "mean": 0.8059441247616498,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000003,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__published_kNm__absolute_bar__total_assumed",
+          "temperature": "raw_K",
+          "torque": "published_kNm",
+          "pressure": "absolute_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 5.839679358717435,
+            "maximum": 23.18637274549098,
+            "mean": 12.321766794860046,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 476.8269285649445,
+            "maximum": 707.0644559413383,
+            "mean": 579.2309246916659,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.7283275293843238,
+            "maximum": 0.8737414269741531,
+            "mean": 0.8059441247616498,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000003,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__raw_Nm__absolute_bar__total_assumed",
+          "temperature": "published_C",
+          "torque": "raw_Nm",
+          "pressure": "absolute_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 5.839679358717435,
+            "maximum": 23.18637274549098,
+            "mean": 12.321766794860046,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 929.0674686257591,
+            "maximum": 1377.6709008732014,
+            "mean": 1128.5952548289147,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 1.4191006705347682,
+            "maximum": 1.7024305616199515,
+            "mean": 1.570331755590275,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000015,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 11934,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__published_kNm__absolute_bar__total_assumed",
+          "temperature": "published_C",
+          "torque": "published_kNm",
+          "pressure": "absolute_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 5.839679358717435,
+            "maximum": 23.18637274549098,
+            "mean": 12.321766794860046,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 929.0674686257591,
+            "maximum": 1377.6709008732014,
+            "mean": 1128.5952548289147,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 1.4191006705347682,
+            "maximum": 1.7024305616199515,
+            "mean": 1.570331755590275,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000015,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 11934,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 101325,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__raw_Nm__gauge_bar__total_assumed",
+          "temperature": "raw_K",
+          "torque": "raw_Nm",
+          "pressure": "gauge_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 201125,
+            "maximum": 201125,
+            "mean": 201125,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 684125,
+            "maximum": 2415325.0,
+            "mean": 1331037.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 3.401491609695463,
+            "maximum": 12.009073958980734,
+            "mean": 6.617960602247518,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 408.5996890304209,
+            "maximum": 585.9003791338724,
+            "mean": 486.3740234505616,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.46529039164451413,
+            "maximum": 0.6160057467615228,
+            "mean": 0.5454142466350549,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000003,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 101325,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__published_kNm__gauge_bar__total_assumed",
+          "temperature": "raw_K",
+          "torque": "published_kNm",
+          "pressure": "gauge_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 201125,
+            "maximum": 201125,
+            "mean": 201125,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 684125,
+            "maximum": 2415325.0,
+            "mean": 1331037.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 3.401491609695463,
+            "maximum": 12.009073958980734,
+            "mean": 6.617960602247518,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 408.5996890304209,
+            "maximum": 585.9003791338724,
+            "mean": 486.3740234505616,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.46529039164451413,
+            "maximum": 0.6160057467615228,
+            "mean": 0.5454142466350549,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000003,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 101325,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__raw_Nm__gauge_bar__total_assumed",
+          "temperature": "published_C",
+          "torque": "raw_Nm",
+          "pressure": "gauge_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 201125,
+            "maximum": 201125,
+            "mean": 201125,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 684125,
+            "maximum": 2415325.0,
+            "mean": 1331037.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 3.401491609695463,
+            "maximum": 12.009073958980734,
+            "mean": 6.617960602247518,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 796.1309565952107,
+            "maximum": 1141.5902699686544,
+            "mean": 947.6693863169522,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.906589247469858,
+            "maximum": 1.2002486972056545,
+            "mean": 1.0627055711779891,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000015,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 7931,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 101325,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__published_kNm__gauge_bar__total_assumed",
+          "temperature": "published_C",
+          "torque": "published_kNm",
+          "pressure": "gauge_bar",
+          "state": "total_assumed"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 201125,
+            "maximum": 201125,
+            "mean": 201125,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 684125,
+            "maximum": 2415325.0,
+            "mean": 1331037.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 3.401491609695463,
+            "maximum": 12.009073958980734,
+            "mean": 6.617960602247518,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 796.1309565952107,
+            "maximum": 1141.5902699686544,
+            "mean": 947.6693863169522,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.906589247469858,
+            "maximum": 1.2002486972056545,
+            "mean": 1.0627055711779891,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253704.21000000002,
+            "maximum": 503599.47000000015,
+            "mean": 360006.4077262442,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 7931,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 0,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__raw_Nm__absolute_bar__static_unconverted",
+          "temperature": "raw_K",
+          "torque": "raw_Nm",
+          "pressure": "absolute_bar",
+          "state": "static_unconverted"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_pressure_or_state": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_zero_temperature_rise": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 11934,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "raw_K__published_kNm__absolute_bar__static_unconverted",
+          "temperature": "raw_K",
+          "torque": "published_kNm",
+          "pressure": "absolute_bar",
+          "state": "static_unconverted"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 288,
+            "maximum": 288,
+            "mean": 288,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 540.442,
+            "maximum": 789.094,
+            "mean": 646.2153310708893,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000005,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_pressure_or_state": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_zero_temperature_rise": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 11934,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__raw_Nm__absolute_bar__static_unconverted",
+          "temperature": "published_C",
+          "torque": "raw_Nm",
+          "pressure": "absolute_bar",
+          "state": "static_unconverted"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253.547,
+            "maximum": 72784.872,
+            "mean": 27247.498685185143,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_pressure_or_state": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_zero_temperature_rise": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569.15761316543,
+            "maximum": 27140010.031570047,
+            "mean": 7872392.334758109,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 0.010171914634187672,
+            "maximum": 0.3703158955462655,
+            "mean": 0.20413706107577675,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 0,
+          "state_excluded": 11934,
+          "shaft_excluded": 0
+        }
+      },
+      {
+        "scenario": {
+          "version": "1.0.0",
+          "evidence": "P_conditional_not_validated",
+          "pressure_reference_Pa": 0,
+          "compressor_model": "adiabatic_calorically_perfect_total_enthalpy",
+          "shaft_pair": "GTT_GTn_colocated_assumed",
+          "fuel_model": "mf_LHV_only_no_other_energy_inputs_assumed",
+          "gamma_air": 1.4,
+          "cp_air_J_kgK": 1005,
+          "LHV_J_kg": 43000000.0,
+          "id": "published_C__published_kNm__absolute_bar__static_unconverted",
+          "temperature": "published_C",
+          "torque": "published_kNm",
+          "pressure": "absolute_bar",
+          "state": "static_unconverted"
+        },
+        "units": {
+          "T1_K": "K",
+          "T2_K": "K",
+          "P1_abs_Pa": "Pa",
+          "P2_abs_Pa": "Pa",
+          "torque_Nm": "N*m",
+          "omega_rad_s": "rad/s",
+          "delta_T_K": "K",
+          "pi_c": "1",
+          "T2s_K": "K",
+          "eta_c_apparent": "1",
+          "w_c_J_kg": "J/kg",
+          "shaft_power_W": "W",
+          "fuel_energy_W": "W",
+          "eta_fuel_shaft_apparent": "1"
+        },
+        "statistics": {
+          "T1_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 561.15,
+            "maximum": 561.15,
+            "mean": 561.1499999999754,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "T2_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 813.592,
+            "maximum": 1062.2440000000001,
+            "mean": 919.3653310708902,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P1_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 99800,
+            "maximum": 99800,
+            "mean": 99800,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "P2_abs_Pa": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 582800,
+            "maximum": 2314000.0,
+            "mean": 1229712.326127032,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "torque_Nm": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 253547,
+            "maximum": 72784872.0,
+            "mean": 27247498.685185187,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "omega_rad_s": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 136.93940577610107,
+            "maximum": 372.8799255645324,
+            "mean": 223.71168777849252,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "delta_T_K": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 252.442,
+            "maximum": 501.09400000000016,
+            "mean": 358.2153310708896,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "pi_c": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_pressure_or_state": 11934
+            }
+          },
+          "T2s_K": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "eta_c_apparent": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_zero_temperature_rise": 11934
+            }
+          },
+          "w_c_J_kg": {
+            "finite_count": 0,
+            "invalid_count": 11934,
+            "minimum": null,
+            "maximum": null,
+            "mean": null,
+            "reason_counts": {
+              "invalid_compression_or_state": 11934
+            }
+          },
+          "shaft_power_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 35569157.61316543,
+            "maximum": 27140010031.570045,
+            "mean": 7872392334.758106,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "fuel_energy_W": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 2924000.0,
+            "maximum": 78776000.0,
+            "mean": 28484905.73152338,
+            "reason_counts": {
+              "ok": 11934
+            }
+          },
+          "eta_fuel_shaft_apparent": {
+            "finite_count": 11934,
+            "invalid_count": 0,
+            "minimum": 10.17191463418767,
+            "maximum": 370.31589554626544,
+            "mean": 204.13706107577684,
+            "reason_counts": {
+              "ok": 11934
+            }
+          }
+        },
+        "flag_counts": {
+          "eta_c_above_one": 0,
+          "eta_fuel_shaft_above_one": 11934,
+          "state_excluded": 11934,
+          "shaft_excluded": 0
+        }
+      }
+    ]
+  }
+}
