@@ -32,7 +32,7 @@ Existing components may be retained where technically justified. Existing functi
 
 ## Current Authorised Scope
 
-M2.5 through M2.8 are authorised sequentially under the milestone gates. M2.5 permits synthetic fitting and official dry runs. M2.6 permits synthetic estimator validation. Freeze the plan before validation-only official fitting. Freeze and commit selected configurations before final-test evaluation. Stop on the specified integrity, leakage, scientific or budget failures. M3 requires new human engineering authorisation.
+Phase M2 primary study and M2.8 closure are complete. Preserve the frozen experiments, registry, partitions and scientific objectives. Secondary feature-policy ablations remain deferred. M3 implementation requires new human engineering authorisation following docs/m3-readiness.md. Existing artifacts may be audited without additional fitting.
 
 Preserve the migration branch, original dataset, original workspace, preservation backup, frozen protocol, existing M3.2 framework and legacy source. Fit statistical estimators and preprocessing on training rows only within the authorised stage. Do not implement or calibrate physical simulation, publish, push, merge, rewrite history, create remote tags or open pull requests.
 

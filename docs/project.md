@@ -6,7 +6,7 @@ Estimate propulsion component condition across operating regimes and assess whet
 
 ## Current implementation
 
-The M2.7 primary statistical study completed all 588 validation candidates and 147 frozen final-test fits. The [results report](baseline-experimental-results.md) documents strong coefficient-grid interpolation and weak unseen-operating-point transfer, including unfavorable results. Secondary feature-policy ablations are deferred. The [execution checkpoint](execution-checkpoint.md) records immutable identities, budget consumption, test outcomes and artifact locations. M2.8 has not begun.
+The M2.7 primary statistical study completed all 588 validation candidates and 147 frozen final-test fits. The [results report](baseline-experimental-results.md) documents strong coefficient-grid interpolation and weak unseen-operating-point transfer, including unfavorable results. Secondary feature-policy ablations are deferred. M2.8 audited the preserved evidence and completed [phase reproduction](m2-reproduction.md), the [artifact inventory](m2-artifact-inventory.json) and [M3 readiness assessment](m3-readiness.md). M3 implementation awaits explicit human engineering review. The [execution checkpoint](execution-checkpoint.md) records identities, budget consumption, tests and evidence locations.
 
 The benchmark engine supports synthetic evaluation and official dry runs under the [frozen protocol](experimental-protocol.md). The [execution log](m2-execution-log.md) records subsequent milestone gates.
 
