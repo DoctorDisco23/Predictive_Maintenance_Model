@@ -6,6 +6,8 @@ Estimate propulsion component condition across operating regimes and assess whet
 
 ## Current implementation
 
+The M2.7 primary statistical study completed all 588 validation candidates and 147 frozen final-test fits. The [results report](baseline-experimental-results.md) documents strong coefficient-grid interpolation and weak unseen-operating-point transfer, including unfavorable results. Secondary feature-policy ablations are deferred. The [execution checkpoint](execution-checkpoint.md) records immutable identities, budget consumption, test outcomes and artifact locations. M2.8 has not begun.
+
 The benchmark engine supports synthetic evaluation and official dry runs under the [frozen protocol](experimental-protocol.md). The [execution log](m2-execution-log.md) records subsequent milestone gates.
 
 The legacy Python code defines a compressor condition regressor using 16 inputs, a random row split and SHAP feature attribution. It also contains maintenance-text parsing, rule-based sensor mapping and a terminal demonstration. SHAP describes the model's attribution for a prediction. The dashboard generates demonstration telemetry locally. M3.2 contains a provisional parameter configuration and schema, unit and provenance validation code with tests. M1.3 checked source and data integrity by inspection and hashes.
