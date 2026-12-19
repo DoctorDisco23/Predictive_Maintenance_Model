@@ -1,0 +1,478 @@
+{
+  "version": "1.0.0",
+  "status": "conditional_exploratory_not_physically_validated",
+  "dataset_sha256": "de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6",
+  "file_format": "headerless whitespace-delimited 11934x18; raw file order immutable",
+  "source_register": "docs/m3-source-resolution-v1.md",
+  "scenario_file": "matlab/m3_level0/scenarios-v1.json",
+  "calculator_inputs": [
+    "T1",
+    "T2",
+    "P1",
+    "P2",
+    "GTT",
+    "GTn",
+    "mf"
+  ],
+  "variables": [
+    {
+      "index": 1,
+      "id": "lp",
+      "published_name": "Lever position",
+      "published_unit": null,
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        1.138,
+        9.3
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "unresolved supervisory demand",
+      "candidate_si_conversions": [
+        "none"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 1,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 2,
+      "id": "v",
+      "published_name": "Ship speed",
+      "published_unit": "knots",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        3.0,
+        27.0
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "vessel speed reference unresolved",
+      "candidate_si_conversions": [
+        "raw * 1852/3600 -> m/s"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 2,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 3,
+      "id": "GTT",
+      "published_name": "Gas Turbine shaft torque",
+      "published_unit": "kN m",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        253.547,
+        72784.872
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "output shaft assumed; co-location with GTn unverified",
+      "candidate_si_conversions": [
+        "raw -> N*m (I/P)",
+        "raw * 1000 -> N*m (published label hypothesis)"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 3,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 4,
+      "id": "GTn",
+      "published_name": "Gas Turbine rate of revolutions",
+      "published_unit": "rpm",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        1307.675,
+        3560.741
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "power/output shaft assumed; not propeller speed",
+      "candidate_si_conversions": [
+        "raw * 2*pi/60 -> rad/s"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 4,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 5,
+      "id": "GGn",
+      "published_name": "Gas Generator rate of revolutions",
+      "published_unit": "rpm",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        6589.002,
+        9797.103
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "gas-generator spool candidate",
+      "candidate_si_conversions": [
+        "raw * 2*pi/60 -> rad/s"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 5,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 6,
+      "id": "Ts",
+      "published_name": "Starboard Propeller Torque",
+      "published_unit": "kN",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        5.304,
+        645.249
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "ambiguous starboard load; excluded",
+      "candidate_si_conversions": [
+        "none: kN force/torque contradiction"
+      ],
+      "conversion_eligibility": "excluded_ambiguous",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 6,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 7,
+      "id": "Tp",
+      "published_name": "Port Propeller Torque",
+      "published_unit": "kN",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        5.304,
+        645.249
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "ambiguous port load; excluded",
+      "candidate_si_conversions": [
+        "none: kN force/torque contradiction"
+      ],
+      "conversion_eligibility": "excluded_ambiguous",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 7,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 8,
+      "id": "T48",
+      "published_name": "HP Turbine exit temperature",
+      "published_unit": "\u00b0C",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        442.364,
+        1115.797
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "HP-exit/PT-inlet candidate; unused",
+      "candidate_si_conversions": [
+        "raw -> K (I/P)",
+        "raw + 273.15 -> K (published label hypothesis)"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 8,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 9,
+      "id": "T1",
+      "published_name": "GT Compressor inlet air temperature",
+      "published_unit": "\u00b0C",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        288.0,
+        288.0
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "compressor inlet; total state assumed conditionally",
+      "candidate_si_conversions": [
+        "raw -> K (I/P)",
+        "raw + 273.15 -> K (published label hypothesis)"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 9,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 10,
+      "id": "T2",
+      "published_name": "GT Compressor outlet air temperature",
+      "published_unit": "\u00b0C",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        540.442,
+        789.094
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "compressor outlet; total state assumed conditionally",
+      "candidate_si_conversions": [
+        "raw -> K (I/P)",
+        "raw + 273.15 -> K (published label hypothesis)"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 10,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 11,
+      "id": "P48",
+      "published_name": "HP Turbine exit pressure",
+      "published_unit": "bar",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        1.093,
+        4.56
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "HP-exit/PT-inlet candidate; unused",
+      "candidate_si_conversions": [
+        "raw*1e5 -> Pa if absolute",
+        "raw*1e5 + explicit reference_Pa if gauge"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 11,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 12,
+      "id": "P1",
+      "published_name": "GT Compressor inlet air pressure",
+      "published_unit": "bar",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        0.998,
+        0.998
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "compressor inlet; pressure reference/state conditional",
+      "candidate_si_conversions": [
+        "raw*1e5 -> Pa if absolute",
+        "raw*1e5 + explicit reference_Pa if gauge"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 12,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 13,
+      "id": "P2",
+      "published_name": "GT Compressor outlet air pressure",
+      "published_unit": "bar",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        5.828,
+        23.14
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "compressor outlet; pressure reference/state conditional",
+      "candidate_si_conversions": [
+        "raw*1e5 -> Pa if absolute",
+        "raw*1e5 + explicit reference_Pa if gauge"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 13,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 14,
+      "id": "Pexh",
+      "published_name": "Gas Turbine exhaust gas pressure",
+      "published_unit": "bar",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        1.019,
+        1.052
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "exhaust station unverified; unused",
+      "candidate_si_conversions": [
+        "raw*1e5 -> Pa if absolute",
+        "raw*1e5 + explicit reference_Pa if gauge"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 14,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 15,
+      "id": "TIC",
+      "published_name": "Turbine Injection Control",
+      "published_unit": "%",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        0.0,
+        92.556
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "unresolved control signal; unused",
+      "candidate_si_conversions": [
+        "raw/100 -> reported fraction only"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 15,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 16,
+      "id": "mf",
+      "published_name": "Fuel flow",
+      "published_unit": "kg/s",
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        0.068,
+        1.832
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "fuel input; declared kg/s; meter/fuel unknown",
+      "candidate_si_conversions": [
+        "identity -> kg/s"
+      ],
+      "conversion_eligibility": "conditional_explicit_hypothesis",
+      "level0_input": true,
+      "exclusion": "only under versioned P scenarios",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 16,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 17,
+      "id": "kMc",
+      "published_name": "GT Compressor decay state coefficient",
+      "published_unit": null,
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        0.95,
+        1.0
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "simulator input label only; excluded",
+      "candidate_si_conversions": [
+        "identity as dimensionless label only"
+      ],
+      "conversion_eligibility": "label_only_never_calculator_input",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 17,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    },
+    {
+      "index": 18,
+      "id": "kMt",
+      "published_name": "GT Turbine decay state coefficient",
+      "published_unit": null,
+      "published_unit_evidence": "V label: UCI Features.txt; physical correctness not verified",
+      "raw_range": [
+        0.975,
+        1.0
+      ],
+      "raw_preservation": "immutable; no corrected dataset created",
+      "station_assumption": "simulator input label only; excluded",
+      "candidate_si_conversions": [
+        "identity as dimensionless label only"
+      ],
+      "conversion_eligibility": "label_only_never_calculator_input",
+      "level0_input": false,
+      "exclusion": "not part of Level 0 equation boundary",
+      "physical_evidence_class": "U exact-release units/stations; S related R5 conventions; I numerical plausibility; P scenario adoption",
+      "raw_values_reference": {
+        "path": "navalplantmaintenance.csv",
+        "one_based_column": 18,
+        "row_order": "original one-based row ID; no time semantics"
+      }
+    }
+  ],
+  "uncertainty": "No supplied sensor covariance or calibrated parameter distributions; scenario alternatives are structural hypotheses, not probabilities."
+}
