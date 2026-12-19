@@ -90,7 +90,9 @@ def evaluate(dataset, manifest, cfg, estimator, *, authorise_test=False):
     fold = config_check(cfg,manifest)
     mode = cfg["mode"]
     if mode == "test":
-        raise ValueError("Final test execution is disabled pending frozen registry verification and authorisation")
+        from .final import authorised_configuration
+        if not authorised_configuration(cfg, authorise_test):
+            raise ValueError("Final test execution is disabled pending frozen registry verification and authorisation")
     parts = fold["partitions"]
     names = FEATURES[cfg["policy"]]
     result = {"artifact_version":1,"configuration":cfg,"configuration_id":digest(cfg),
