@@ -9,9 +9,9 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 
 class MultimodalDiagnosticPipeline:
     """
-    Integrates NLP-based maintenance logs with ML-based sensor diagnostics.
-    This is the 'Senior Engineer' flex: a closed-loop system where human context 
-    drives targeted AI analysis.
+    Displays synthetic log parsing and simulator regression together.
+    Log-derived channel mappings provide report context.
+    The regressor uses a fixed numerical feature set.
     """
     def __init__(self, data_path: str):
         # 1. Initialize the NLP Brain
@@ -96,9 +96,9 @@ if __name__ == "__main__":
     print(f"  • Sensors    : {report['nlp_insights']['targeted_sensors']}")
     print("-" * 60)
     print("🧠 AI DIAGNOSTICS:")
-    print(f"  • Predicted Health: {report['ai_diagnostics']['predicted_health']*100:.2f}%")
-    print("  • Top Drivers (SHAP):")
+    print(f"  • Estimated Compressor Degradation Coefficient: {report['ai_diagnostics']['predicted_health']:.5f}")
+    print("  • Model Contributions (SHAP):")
     for feature, impact in report['ai_diagnostics']['top_contributors']:
-        direction = "⬇️ Degrading" if impact < 0 else "⬆️ Stabilizing"
+        direction = "⬇️ Lower model output" if impact < 0 else "⬆️ Higher model output"
         print(f"    - {feature:<15}: {impact:+.5f} ({direction})")
     print("="*60)

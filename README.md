@@ -1,129 +1,50 @@
-# 🚢 Naval Propulsion AI: Multimodal Predictive Maintenance Pipeline
+# Marine Propulsion — Physics-Informed Health Estimation
 
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.2+-orange.svg)](https://scikit-learn.org/)
-[![SHAP](https://img.shields.io/badge/Explainable%20AI-SHAP-red.svg)](https://shap.readthedocs.io/)
-[![React](https://img.shields.io/badge/Frontend-React.js-61DAFB.svg)](https://reactjs.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Status: Active Research and Development
 
-> **A production-grade, multimodal AI pipeline that fuses unstructured NLP maintenance logs with structured sensor telemetry to predict Remaining Useful Life (RUL) with SHAP-based explainability.**
+This project studies whether physical constraints can improve estimation of compressor and turbine degradation coefficients in marine gas turbine propulsion systems, particularly at operating points absent from training. The public code is the original predictive maintenance prototype. A substantially revised research architecture is under development separately.
 
-## 📋 Table of Contents
-- [The Problem](#the-problem)
-- [The Solution](#the-solution)
-- [Architecture](#architecture)
-- [Key Features](#key-features)
-- [Tech Stack](#tech-stack)
-- [Installation & Setup](#installation--setup)
-- [Usage](#usage)
-- [Results & Explainability](#results--explainability)
-- [Future Roadmap: Space Tech Pivot](#future-roadmap-space-tech-pivot)
+## Research methods and findings
 
----
+The statistical study used steady-state simulator data and 21 deterministic folds covering random-row splits, held-out degradation-coefficient pairs, held-out operating points, and blocked regions of coefficient space. It compared seven estimator families, from a training-mean baseline and statistical regressors to tree ensembles. Model selection used the validation partitions, with selected configurations evaluated on the corresponding held-out test partitions. The study completed 588 validation executions and 147 final-test executions.
 
-## 🌊 The Problem
-Naval propulsion systems generate massive amounts of fragmented data:
-1. **Structured Telemetry**: High-frequency sensor readings (Temperatures, Pressures, RPMs).
-2. **Unstructured Logs**: Human-written technician reports (e.g., *"Noticed slight vibration on port side"*).
+Polynomial ridge regression estimated both degradation coefficients well for random-row and held-out coefficient-pair splits at familiar operating points. On the held-out operating-point tests, transfer degraded sharply and the training-mean baseline had the lowest pooled normalised error. Strong interpolation under familiar conditions gives no assurance of robustness under unfamiliar operating regimes. Whether physically constrained estimation improves that transfer remains an open research question.
 
-Traditional maintenance relies on reactive fixes or simple threshold alarms, leading to costly downtime. Furthermore, "black-box" AI models are often rejected in safety-critical industries because engineers cannot trust *why* a prediction was made.
+Preliminary MATLAB analysis checked thermodynamic consistency under explicit hypotheses for temperature, torque and pressure. Some scenarios produced apparent compressor efficiencies above one. These are conditional outcomes of the assumed units, state definitions and model, and establish no correction to the source data. Temperature and torque conventions, pressure reference and total/static definitions, measurement stations, and access to original component maps remain unresolved.
 
-## 💡 The Solution
-I engineered a **Multimodal Diagnostic Pipeline** that bridges the gap between human intuition and machine precision. 
-- It uses **NLP** to extract spatial context and symptoms from technician logs.
-- It maps these insights to specific physical sensors.
-- It feeds this targeted data into a **Random Forest Regressor** to predict Remaining Useful Life (RUL).
-- It uses **SHAP (SHapley Additive exPlanations)** to provide transparent, physics-based reasoning for every prediction.
+The dataset contains simulated steady states. Field robustness and temporal prognosis require independent operational evidence, including time-resolved degradation histories and justified failure thresholds.
 
-## 🏗️ Architecture
+## Public prototype
 
-```mermaid
-graph TD
-    A[Raw Technician Log] -->|NLP Enricher| B(Semantic Analysis)
-    C[Sensor Telemetry CSV] -->|Preprocessing| D(Cleaned Data)
-    B -->|MultiModal Mapper| E{Targeted Sensors}
-    D -->|Feature Extraction| E
-    E -->|Input Vector| F[Random Forest RUL Model]
-    F -->|Prediction| G[Health Index %]
-    F -->|SHAP Values| H[Explainability Engine]
-    G --> I[React Dashboard]
-    H --> I
+- `naval_brain.py` fits a scikit-learn Random Forest to estimate the simulator's compressor degradation coefficient from numerical inputs. Its seeded random-row holdout reports regression R-squared and does not test operating-regime transfer.
+- `semantic_test.py` and `MultiModalMapper.py` demonstrate rule-based and fuzzy parsing of maintenance text, including port and starboard keywords and name-based channel lookup. The examples use synthetic technician logs. The public data's port and starboard load columns are identical, so these examples cannot validate side-specific diagnosis.
+- `pipeline_test.py` presents the text mapping and model output together using a sample log and a simulator row. The log-derived mapping is report context. The regressor uses the same numerical features regardless of the log.
+- SHAP reports contributions to the fitted model's output. Physical causality, fault identification and localisation would require separate evidence. The `engine_demo.py` replay uses artificial timestamps, heuristic risk scores and illustrative time values. They have no calibrated prognostic interpretation.
+
+## Run the public prototype
+
+From the repository root, use a Python environment with the following dependencies. The scripts read the bundled whitespace-delimited `navalplantmaintenance.csv`. The original release is also available through the dataset reference below.
+
+```sh
+python -m pip install numpy pandas scikit-learn shap rapidfuzz
+python -X utf8 MultiModalMapper.py
+python -X utf8 semantic_test.py
 ```
 
-## ✨ Key Features
-- **Multimodal Data Fusion**: Seamlessly integrates text-based maintenance logs with numerical sensor data.
-- **Explainable AI (XAI)**: Uses SHAP values to show exactly which sensors (e.g., `GT_Turbine_Temp`) are driving health degradation.
-- **Spatial Context Awareness**: The NLP mapper understands "Port" vs. "Starboard" and maps faults to the correct physical assets.
-- **Domain-Agnostic Design**: Built with modular `configs/` to allow easy pivoting from Naval to Satellite or Industrial applications.
-- **High Accuracy**: Achieved an **R² Score of 0.996** on the validation set, significantly outperforming naive linear heuristics.
+Run `python -X utf8 naval_brain.py` for the standalone regression demo or `python -X utf8 pipeline_test.py` for the combined report. Both commands fit the legacy forest locally. `python clean_my_data.py` optionally writes a column-labelled `NAVY_DATA_CLEAN.csv`.
 
-## 🛠️ Tech Stack
-- **Core Logic**: Python, Pandas, NumPy
-- **Machine Learning**: Scikit-Learn (Random Forest), SHAP (Explainability)
-- **NLP**: Custom Semantic Enricher, Regex-based Spatial Mapping
-- **Visualization**: React.js, Tailwind CSS (Dashboard)
-- **Tools**: Git, LTSpice (for hardware co-simulation research)
+## Development roadmap
 
-## 🚀 Installation & Setup
+| Status | Scope |
+| --- | --- |
+| Complete | Deterministic experiment infrastructure, comparative statistical benchmarking and operating-regime error analysis |
+| Preliminary | MATLAB thermodynamic consistency calculations under declared assumptions |
+| Ongoing | Source and physical-contract resolution, including units, stations, model inputs and component-map access |
+| Planned | Evaluate physically constrained estimators against statistical baselines, quantify uncertainty, integrate engineering visualisation and seek independent validation |
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/DoctorDisco23/Predictive_Maintenance_Model.git
-   cd Predictive_Maintenance_Model
-   ```
+## References and licensing
 
-2. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+- Coraddu et al., [Condition Based Maintenance of Naval Propulsion Plants](https://doi.org/10.24432/C5K31K), UCI Machine Learning Repository.
+- Coraddu et al., [Machine learning approaches for improving condition-based maintenance of naval propulsion plants](https://eprints.ncl.ac.uk/239577), *Proceedings of the Institution of Mechanical Engineers, Part M*, 230(1), 136–153.
 
-3. **Ensure you have the dataset:**
-   Place `navalplantmaintenance.csv` in the root directory.
-
-## 💻 Usage
-
-### 1. Run the Core AI Pipeline
-This will train the model and run a diagnostic on the latest telemetry data.
-```bash
-python naval_brain.py
-```
-
-### 2. Run the Multimodal Integration
-This simulates a technician log and runs it through the full NLP-to-AI pipeline.
-```bash
-python main_pipeline.py
-```
-
-### 3. Run Unit Tests
-Validate the NLP mapper and spatial context logic.
-```bash
-python MultiModalMapper.py
-```
-
-## 📊 Results & Explainability
-
-The model doesn't just give a number; it gives a **diagnostic report**.
-
-**Sample Output:**
-```text
-🚢 NAVAL PROPULSION AI (XAI ENABLED)
-==================================================
-PREDICTED COMPRESSOR HEALTH: 99.96%
---------------------------------------------------
-🔍 SHAP EXPLAINABILITY (Why did the AI predict this?):
-  • Exh_Press      : +0.02216 impact (⬆️ Stabilizing Health)
-  • T_Exit_Press   : +0.00861 impact (⬆️ Stabilizing Health)
-  • C_Out_Temp     : -0.00370 impact (⬇️ Degrading Health)
-==================================================
-```
-
-## 🛰️ Future Roadmap: Space Tech Pivot
-This architecture is designed to be **domain-agnostic**. The next phase involves:
-1. **Satellite Thermal Subsystems**: Mapping `GT_Turbine_Temp` to `Solar_Array_Temp` and `Compressor_Health` to `Battery_Degradation_Index`.
-2. **LTSpice Co-Simulation**: Integrating hardware-level thermal simulations to validate AI predictions against physical constraints.
-3. **Edge Deployment**: Optimizing the Random Forest model for deployment on edge devices (e.g., Raspberry Pi or Satellite On-Board Computers).
-
----
-
-**Author**: Shubh Garg  
-**Contact**: [gargshubh2373@gmail.com](mailto:gargshubh2373@gmail.com) | [LinkedIn](https://www.linkedin.com/in/shubh-garg/)
+Published CC BY 4.0 dataset listings and the original release's commercial-use restriction conflict. Dataset reuse terms and any rights to simulator code or maps require clarification. This repository has no standalone software licence file.
