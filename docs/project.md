@@ -1,5 +1,10 @@
 # Research direction and validation
 
+> Historical roadmap, superseded by the permanent closure approved on
+> 22 December 2026. All remaining speculative milestones are cancelled.
+> See [final closure](final/closure.md) and the [final README](../README.md).
+> The scientific evidence below is preserved; proposed future work is inactive.
+
 ## Problem statement
 
 Estimate propulsion component condition across operating regimes and assess whether model residuals can help diagnose faults. Static records support an initial condition-estimation study. Prognostics require separate evidence that includes time and failure or censoring information.

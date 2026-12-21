@@ -1,5 +1,16 @@
 # Naval Predictive Maintenance Project
 
+## Final closure authority - 22 December 2026
+
+The human-approved permanent closure supersedes the historical roadmap and
+authorization gates below. Final title: **Physics-Informed Degradation and Sensor
+Fault Estimation for Marine Propulsion Systems: A Computational Engineering Study**.
+The bounded synthetic compressor inverse and final communication are authorized.
+See `docs/final/closure.md` for the concluded scope and cancelled work. Retain
+historical instructions below as context; they do not authorize further research.
+Preserve existing data, experiments and unrelated local changes. Do not push or
+publish externally without explicit human approval.
+
 ## Project Objective
 
 Develop a physically grounded equipment-health monitoring and diagnostic system combining mathematical modelling, simulated or recorded sensor telemetry, statistical diagnostics and technician maintenance information.

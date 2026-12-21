@@ -59,3 +59,5 @@ secrets/
 !/navalplantmaintenance.csv
 !/maintenanceofpropulsionsystemdataset.zip
 !/legacy/dashboard/naval-predictive-maintenance.zip
+!/docs/final/evidence/demo/metrics.csv
+/tmp/pdfs/

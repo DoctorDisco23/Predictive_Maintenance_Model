@@ -8,3 +8,9 @@
 /legacy/python/*.py -text
 
 *.zip binary
+
+# Final closure evidence copies must retain their recorded byte identities.
+/docs/final/evidence/** -text whitespace=cr-at-eol
+/matlab/final_demo/** text eol=lf
+/scripts/export_final_report.py text eol=lf
+/scripts/prepare_final_release.py text eol=lf

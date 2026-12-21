@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "base_revision": "9d365c3fd1addb8fb4713811af591cc6795b3b49",
+  "matlab_version": "24.1.0.3303086 (R2024a) Update 9",
+  "focused_tests": {
+    "passed": 3,
+    "failed": 0,
+    "expected_test_count_asserted": true,
+    "command": "addpath('matlab/final_demo'); r=runtests('matlab/final_demo/tests'); assert(numel(r)==3); assertSuccess(r);"
+  },
+  "final_smoke": {
+    "passed": true,
+    "cases": 5,
+    "output_directory": "docs/final/evidence/demo",
+    "output_readback": [
+      "results.json: five cases",
+      "metrics.csv: five rows",
+      "estimation.png: valid image"
+    ],
+    "asserted_limits": {
+      "eta_absolute_error": 0.001,
+      "bias_absolute_error_K": 0.2,
+      "physical_RMSE_K": 0.1,
+      "measurement_RMSE_K": 0.21
+    },
+    "rank_failure": "eta/bias undefined; identifiable false"
+  },
+  "observed_max_identifiable_errors": {
+    "eta_absolute_error": 0.0003590921805467495,
+    "bias_absolute_error_K": 0.08504732994185848,
+    "physical_RMSE_K": 0.09430970581642517,
+    "measurement_RMSE_K": 0.15813094063379868
+  },
+  "documentation": {
+    "pdf_pages": 8,
+    "rendered_with": "Windows.Data.Pdf; actual PDF reopened and eight pages rasterized",
+    "visual_review": "eight-page contact sheet and full-size metrics page; no clipping or overlap observed",
+    "local_links_checked": 36,
+    "broken_links": []
+  },
+  "preservation": {
+    "curated_exact_copies_verified": 6,
+    "preexisting_untracked_review": "left untouched and excluded from closure commit/archive",
+    "preexisting_readme": "exact pre-closure working bytes preserved in evidence/root-readme-before-closure.md",
+    "historical_benchmark_rerun": false,
+    "unrelated_regression_rerun": false
+  },
+  "execution_issues_resolved": [
+    "Sandbox MATLAB startup denied graphicsState.bin access; existing-settings access allowed by escalation; no system change.",
+    "First test invocation discovered zero tests because local names lacked test prefix; corrected and rerun with explicit count assertion. The empty invocation is not counted as a passed suite.",
+    "PDF rendering initially failed on WinRT method naming/overload binding; corrected and all eight PDF pages rendered successfully.",
+    "Git whitespace check initially treated preserved CRLF evidence as trailing whitespace; added path-scoped cr-at-eol attribute without changing evidence bytes.",
+    "Inline Python verification command lost quoted MATLAB command text through PowerShell argument handling; moved verification to a temporary script and reran."
+  ],
+  "source_sha256": {
+    "README.md": "7930238393702256606e433f0dde529d51d7acfdadba92d71da7b3333fd54481",
+    "AGENTS.md": "1e3b92e1364b3bd8d38433c7eb9cf386e51cbb1f3ebb21daa1368ca36fe95e36",
+    "docs/project.md": "8145a2474bcb84baa1f4ed3dc4de3c0c4d9dd3bc3784e2d23f504021c170a276",
+    ".gitignore": "52b854cd528c55a2398fc66997e9815f4a846370ddca766353b7282e4dc6a1e7",
+    ".gitattributes": "e8fac3254e33935b48bb93c76a9f62f5fb631e67853a5da10a7c876974bad54a",
+    "matlab/final_demo/estimate_compressor.m": "33ee94c2b614148398ac9ad16e539bbd2dad65bd82dfe22d5b4a12a55a184be9",
+    "matlab/final_demo/run_demo.m": "fd8311e000ee6003e3fcb425bf87cb9a63e529949b2a7097487461fb7e3efa96",
+    "matlab/final_demo/tests/test_estimation.m": "716bee61befd3672264807039b09307893834edb7ac25ad30a3c68f79b023882",
+    "matlab/final_demo/README.md": "2d40eb5032ce0e19c97c877d1de870eefbe38aed2d902cc53b67c50e3e23c770",
+    "matlab/m3_level1b/compressor_reference.m": "48b800dcb768d1fed0986ed87fb0e95ff133ae4263d0a69c314e75fcca1d40d4",
+    "matlab/m3_level1a/+m3l1a/component.m": "997d47a613495a689cc5f0c4bd94f52c05117056716494b002674bc810c369fb",
+    "docs/experimental-protocol.md": "a37168b9488b6e78db36574145647519fdd0d7001624fbf39579f7e95d019675",
+    "docs/selected-registry.json": "6080110211d4ff40987692d2ef4b7927ee811cf07d525f61c5bc94745ed3cf29",
+    "navalplantmaintenance.csv": "de0ea69da1efaab8b9655ffed828547d10dd68c1fb8c6e0163e6a988def393a6",
+    "scripts/export_final_report.py": "3c3e09bbd1186f8a21aae06b9a8fa2bb734d30e7006d867d52e4682888111124",
+    "scripts/prepare_final_release.py": "342ac234cc44865ccad81d532f769e0ec8d6fc61fb685867ed05bd8433cfbcea",
+    "output/pdf/technical-report.pdf": "f39f5b9b8e6b2499992dbee3fcc57aec7bbd85932ea313ada203d88737f2ff24",
+    "docs/final/closure.md": "b603fdf701d4e01b4da37a855251bc32afaccb0bb2b94976b3c6962c55fbdae0",
+    "docs/final/interview-brief.md": "b1847e3f9978d47bd1a051b9a55aa857ed41920eddee8511e7e248efed7c89bb",
+    "docs/final/portfolio-summary.md": "a0153dc0be708b92279a56bd6cbb8c6cfe9736cc8d2c9a9634d9063868e88adf",
+    "docs/final/release-notes.md": "b97bf2bc73f098dd44ec5c851fc93307245e41193a02892980ff5f66757c3ede",
+    "docs/final/technical-report.md": "d9cf815e885a1324d5006bb0331194a8c2625e7396ebbf60fbdd3e8a556ec8cb"
+  },
+  "release": {
+    "intended_local_tag": "v1.0.0",
+    "external_publication": false,
+    "archive_preparation": "scripts/prepare_final_release.py; archive manifest verifies each packaged file",
+    "final_commit_and_tag": "reported by final git verification; no remote action"
+  }
+}
