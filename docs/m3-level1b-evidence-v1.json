@@ -1,0 +1,117 @@
+{
+  "version": "1.0.0",
+  "starting_revision": "7cb900c485f27d6785397702970b413e8c41b0a2",
+  "acceptance": "Conditional synthetic capability accepted; independent physical validation blocked",
+  "matlab_tests": {
+    "passed": 30,
+    "failed": 0,
+    "incomplete": 0,
+    "matlab": "24.1.0.3303086 (R2024a) Update 9"
+  },
+  "matlab_test_breakdown": {
+    "level1b": 7,
+    "level1a": 11,
+    "level0": 12
+  },
+  "python_tests": {
+    "passed": 128,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 26.68,
+    "warning": "Existing runpy pre-import warning",
+    "command": ".venv/validation/Scripts/python.exe -B -m pytest -p no:cacheprovider -ra tests research_framework/tests/m3"
+  },
+  "reference": {
+    "pressure_ratio": 8,
+    "ideal_T2_K": 543.434198558344,
+    "predicted_T2_K": 604.2927481979298,
+    "predicted_work_J_kg": 305814.2119389195,
+    "reference_eta": 0.8,
+    "eta_origin": "unverified",
+    "observed_T2_K": null,
+    "observed_work_J_kg": null,
+    "apparent_eta": null,
+    "temperature_residual_K": null,
+    "observation_status": "not_supplied",
+    "residual_status": "not_supplied"
+  },
+  "conditional_interpretations": [
+    {
+      "pressure_ratio": 8,
+      "ideal_T2_K": 543.434198558344,
+      "predicted_T2_K": 604.2927481979298,
+      "predicted_work_J_kg": 305814.2119389195,
+      "reference_eta": 0.8,
+      "eta_origin": "independent_reference",
+      "observed_T2_K": 650,
+      "observed_work_J_kg": 351750,
+      "apparent_eta": 0.6955262815952684,
+      "temperature_residual_K": 45.70725180207023,
+      "observation_status": "conditionally_admissible",
+      "residual_status": "independently_declared_reference",
+      "minimum_resolved_rise_K": 9.685754776000977e-06
+    },
+    {
+      "pressure_ratio": 8,
+      "ideal_T2_K": 1038.231036345716,
+      "predicted_T2_K": 1154.501295432145,
+      "predicted_work_J_kg": 584258.0519093057,
+      "reference_eta": 0.8,
+      "eta_origin": "independent_reference",
+      "observed_T2_K": 923.15,
+      "observed_work_J_kg": 351750,
+      "apparent_eta": 1.3288029609877599,
+      "temperature_residual_K": -231.3512954321451,
+      "observation_status": "apparent_efficiency_above_one",
+      "residual_status": "independently_declared_reference",
+      "minimum_resolved_rise_K": 1.3756006956100464e-05
+    }
+  ],
+  "parameter_bounds": {
+    "T1_K": [
+      295,
+      305
+    ],
+    "eta": [
+      0.75,
+      0.85
+    ],
+    "cp_J_kgK": [
+      980,
+      1030
+    ],
+    "gamma": [
+      1.38,
+      1.42
+    ]
+  },
+  "corner_min_T2_K_work_J_kg": [
+    563.2314405951315,
+    262866.81178322894
+  ],
+  "corner_max_T2_K_work_J_kg": [
+    650.5616864035658,
+    355928.5369956727
+  ],
+  "source_sha256": {
+    "matlab/m3_level1b/compressor_reference.m": "48b800dcb768d1fed0986ed87fb0e95ff133ae4263d0a69c314e75fcca1d40d4",
+    "matlab/m3_level1b/demo_compressor.m": "48f79fe0027c32dcd22807d0896375f343df5b7dc9a367fa811e283acb611dfb",
+    "matlab/m3_level1b/tests/test_compressor_reference.m": "d1ccdf8bca9c0eded3ff2869c32a11586315a9c4d22fcf6228c0ce6a51474b72"
+  },
+  "output_sha256": {
+    "artifacts/m3-level1b-v1/demo/summary.json": "67b9a294dc6307ee4045794513b9a482b87d850ca5d95e96aa979f7edad78cf6",
+    "artifacts/m3-level1b-v1/demo/compressor-experiments.png": "c225898a8530e1de80842019a9c0d6a823469db9ebe597b659ca156c2f399b6c",
+    "artifacts/m3-level1b-v1/tests.json": "108e41840c4df7a16c42b90a62611b97742d072f86213d23a8abc3184ab7d5c5"
+  },
+  "preservation": {
+    "baseline_files_verified": 865,
+    "m2_inventory_entries_verified": 771,
+    "mismatches": [],
+    "preservation_revision": "0e64a6400585ae295cd850924fdbdece8a7d72f3",
+    "unrelated_changes_preserved": [
+      "README.md",
+      "docs/m3-engineering-design-review.md"
+    ],
+    "external_workspace_backup": "not inspected"
+  }
+}

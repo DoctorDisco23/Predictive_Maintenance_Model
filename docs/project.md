@@ -39,3 +39,7 @@ Keep provisional assumptions traceable to the M3.2 configuration. Record input h
 ## Level 1A decision update ? 21 December 2026
 
 The human-authorised [restricted formulation and identifiability assessment](m3-level1a-spec-v1.md) is complete with synthetic mathematical verification only. Its decision register records L1A-D1 through D6. The candidate coupled model is underdetermined; the recommended next boundary is a conditional compressor reference/residual calculation. Level 1B requires new human authorisation and independent physical references. No physical plant calibration or benchmark rerun occurred. [Verification evidence](m3-level1a-evidence-v1.json) records actual results.
+
+## Level 1B conditional capability ? 21 December 2026
+
+The authorised [compressor reference and residual model](m3-level1b-results-v1.md) is executable with editable synthetic parameters and six-panel plots. It reuses unchanged Level 1A equations and suppresses residuals for unverified or same-observation efficiency provenance. Conditional synthetic acceptance passed; physical validation remains blocked on independent references and station/property evidence. [Evidence](m3-level1b-evidence-v1.json): 7 new + 23 existing MATLAB tests and 128 Python tests passed. No Level 1C work or fitting occurred.
