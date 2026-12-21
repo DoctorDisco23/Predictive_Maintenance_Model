@@ -26,7 +26,7 @@ def start_demo():
     ai_risk_penalty = 0
     start_time = datetime.utcnow()
     
-    print("🚀 STARTING LIVE TELEMETRY STREAM... (Press 'q' + Enter to stop)")
+    print("🚀 STARTING SIMULATOR REPLAY... (Press 'q' + Enter to stop)")
     time.sleep(2)
 
     for i in range(len(df)):
@@ -39,7 +39,7 @@ def start_demo():
         # 2.1 System Metadata
         current_ts = (start_time + timedelta(minutes=i)).strftime('%Y-%m-%d %H:%M:%S UTC')
         
-        # 2.4 Prognostics Layer: RUL + Uncertainty Bounds
+        # 2.4 Display-only time heuristic and illustrative spread
         base_rul = min((row['Compressor_Health'] - 0.948) * 19230, (row['Turbine_Health'] - 0.948) * 19230)
         
         # SLOWER PROGRESSION LOGIC: Penalty now grows over time once triggered
@@ -61,17 +61,17 @@ def start_demo():
         print("-" * 90)
         
         trend_icon = "📉 ACCELERATING" if risk_score > 0.6 else "📉 DECREASING" if risk_score > 0.1 else "➡️ STABLE"
-        print(f" [PROGNOSIS] EST. RUL: {current_rul:>6.1f} HRS (±{uncertainty:.1f}) | CONFIDENCE: {98 - (risk_score*50):.1f}%")
-        print(f" [TREND]     DIRECTION: {trend_icon} | FAILURE RISK (24H): {risk_score*100:>4.1f}%")
+        print(f" [DEMO HEURISTIC] ILLUSTRATIVE TIME: {current_rul:>6.1f} HRS (±{uncertainty:.1f})")
+        print(f" [TREND]     DIRECTION: {trend_icon} | ILLUSTRATIVE RISK INDEX: {risk_score:.3f}")
         print("-" * 90)
 
         # Actionable Output
         if risk_score > 0.6:
-            print(f" [ACTION]   🚨 CRITICAL: Immediate inspection required. Power down initiated.")
+            print(f" [ACTION]   🚨 CRITICAL: Simulated critical alert.")
         elif risk_score > 0.25:
-            print(f" [ACTION]   ⚠️ WARNING: Elevated risk detected. Schedule borescope within 24hrs.")
+            print(f" [ACTION]   ⚠️ WARNING: Simulated warning alert.")
         else:
-            print(f" [ACTION]   ✅ Status Nominal. Continue standard mission profile.")
+            print(f" [ACTION]   ✅ Simulated nominal state.")
         
         print("="*90)
         print("\n(Type a log and hit Enter to analyze, or wait for next update...)")

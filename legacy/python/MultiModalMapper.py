@@ -1,7 +1,7 @@
 import re
 import logging
 
-# Configure logging for production debugging
+# Configure mapper logging
 logging.basicConfig(
     level=logging.WARNING,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -14,7 +14,7 @@ class MultiModalMapper:
     Maps NLP-extracted maintenance issues to physical sensor columns.
     Handles spatial context (port/starboard), symptom prioritization, and sensor validation.
     
-    Version: 2.1 (Production Ready - Final)
+    Version: 2.1 (legacy prototype)
     """
     
     def __init__(self, spatial_format="short", case_sensitive=False):
@@ -307,7 +307,7 @@ class MultiModalMapper:
         validation_result = None
         if available_columns is not None:
             validation_result = self.validate_sensors(target_sensors, available_columns)
-            # Use only validated sensors for production safety
+            # Keep only names found in the supplied columns
             target_sensors = validation_result["valid_sensors"]
         
         # STEP 5: Build comprehensive result
@@ -364,7 +364,7 @@ class MultiModalMapper:
 
 
 # ============================================================================
-# PRODUCTION TEST SUITE
+# MAPPER DEMONSTRATION CASES
 # ============================================================================
 
 def run_production_tests():
@@ -453,7 +453,7 @@ def run_production_tests():
     ]
     
     print("=" * 80)
-    print("MULTIMODAL MAPPER v2.1 - PRODUCTION TEST SUITE (FINAL)")
+    print("MULTIMODAL MAPPER v2.1 - LEGACY DEMONSTRATION")
     print("=" * 80 + "\n")
     
     for i, test in enumerate(test_cases, 1):

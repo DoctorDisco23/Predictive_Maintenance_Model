@@ -11,8 +11,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 
 class NavalPropulsionAI:
     """
-    Production-grade Machine Learning pipeline for Naval Propulsion Health Estimation.
-    Replaces naive linear heuristics with a Random Forest Regressor and SHAP explainability.
+    Legacy Random Forest prototype for simulator compressor degradation estimation.
+    Reports SHAP feature contributions to the fitted model.
     """
     def __init__(self, data_path: str):
         self.data_path = data_path
@@ -45,16 +45,16 @@ class NavalPropulsionAI:
 
     def train(self, df: pd.DataFrame):
         """Trains the ML model to map physical sensor states to component health."""
-        logging.info("🧠 Training Random Forest Regressor on sensor physics...")
+        logging.info("🧠 Training Random Forest on simulator inputs...")
         X = df[self.feature_cols]
         y = df[self.target_col]
         
-        # Split data to prove the model isn't just memorizing
+        # Random-row holdout within the simulator grid
         X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
         
         self.model.fit(X_train, y_train)
         
-        # Evaluate Model Accuracy
+        # Evaluate coefficient regression on held-out rows
         preds = self.model.predict(X_test)
         r2 = r2_score(y_test, preds)
         logging.info(f"📊 Model Performance -> R2 Score: {r2:.4f} (1.0 is perfect)")
@@ -69,7 +69,7 @@ class NavalPropulsionAI:
             
         pred_health = self.model.predict(current_sensor_data)[0]
         
-        # Calculate SHAP values for this specific real-time reading
+        # Calculate SHAP values for this simulator input row
         single_shap_values = self.explainer.shap_values(current_sensor_data)[0]
         
         # Map SHAP values to feature names and sort by absolute impact
@@ -77,7 +77,7 @@ class NavalPropulsionAI:
         
         return {
             "predicted_health": pred_health,
-            "top_contributors": shap_impact[:3] # Top 3 sensors driving the prediction
+            "top_contributors": shap_impact[:3] # Three largest contributions to the fitted model output
         }
 
 # --- Execution Block ---
@@ -99,11 +99,11 @@ if __name__ == "__main__":
     print("\n" + "="*50)
     print(" 🚢 NAVAL PROPULSION AI (XAI ENABLED)")
     print("="*50)
-    print(f"PREDICTED COMPRESSOR HEALTH: {results['predicted_health']*100:.2f}%")
+    print(f"ESTIMATED COMPRESSOR DEGRADATION COEFFICIENT: {results['predicted_health']:.5f}")
     print("-" * 50)
     print("🔍 SHAP EXPLAINABILITY (Why did the AI predict this?):")
     for feature, impact in results['top_contributors']:
         # Negative SHAP impact means this sensor pushed the health score DOWN
-        direction = "⬇️ Degrading Health" if impact < 0 else "⬆️ Stabilizing Health" 
+        direction = "⬇️ Below model baseline" if impact < 0 else "⬆️ Above model baseline"
         print(f"  • {feature:<15}: {impact:+.5f} impact ({direction})")
     print("="*50)

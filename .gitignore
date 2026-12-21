@@ -61,3 +61,5 @@ secrets/
 !/legacy/dashboard/naval-predictive-maintenance.zip
 !/docs/final/evidence/demo/metrics.csv
 /tmp/pdfs/
+
+/NAVY_DATA_CLEAN.csv
