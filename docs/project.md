@@ -35,3 +35,7 @@ Use MATLAB for the propulsion plant model and Python for input handling, residua
 4. Consider prognosis only after acquiring suitable time-indexed degradation records and failure or censoring information. Assess synchronisation separately against timestamped physical telemetry and explicit update and latency requirements.
 
 Keep provisional assumptions traceable to the M3.2 configuration. Record input hashes, configurations, splits, seeds and software versions for future experiments, and label simulation and physical validation results separately.
+
+## Level 1A decision update ? 21 December 2026
+
+The human-authorised [restricted formulation and identifiability assessment](m3-level1a-spec-v1.md) is complete with synthetic mathematical verification only. Its decision register records L1A-D1 through D6. The candidate coupled model is underdetermined; the recommended next boundary is a conditional compressor reference/residual calculation. Level 1B requires new human authorisation and independent physical references. No physical plant calibration or benchmark rerun occurred. [Verification evidence](m3-level1a-evidence-v1.json) records actual results.

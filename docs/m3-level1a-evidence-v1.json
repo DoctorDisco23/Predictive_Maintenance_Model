@@ -1,0 +1,263 @@
+{
+  "version": "1.0.0",
+  "starting_revision": "a32e55b6dafa91279ebbcfdcd7f5ede9d66ff91b",
+  "preservation_revision": "0e64a6400585ae295cd850924fdbdece8a7d72f3",
+  "matlab": {
+    "scope": "synthetic_only_no_dataset_read_no_fitting",
+    "x": [
+      604.2927481979299,
+      1278.945790229258,
+      768000,
+      1014.7400396812204,
+      253816.24161917405,
+      839.109529326022,
+      105000,
+      10,
+      10.2,
+      3058142.1193891955,
+      3099133.4539284804,
+      2060145.8864664778,
+      1998942.9687371482
+    ],
+    "u": [
+      300,
+      100000,
+      800000,
+      0.2,
+      800,
+      300
+    ],
+    "theta": [
+      1005,
+      1.4,
+      1150,
+      1.33,
+      43000000.0,
+      0,
+      298.15,
+      0.8,
+      0.98,
+      0.04,
+      0.86,
+      0.88,
+      0.99,
+      0.98,
+      10000,
+      20000
+    ],
+    "maximum_scaled_balance": 4.656612873077392e-16,
+    "output": [
+      604.2927481979299,
+      1014.7400396812204,
+      253816.24161917405,
+      105000,
+      6663.143229123827
+    ],
+    "fuel_to_shaft_ratio": 0.2324352289229242,
+    "difference_steps": [
+      0.0001,
+      1e-05,
+      1e-06
+    ],
+    "relative_rank_threshold": 1e-08,
+    "coupled": [
+      {
+        "singular_values": [
+          20.43865397589885,
+          12.387392975758313,
+          4.609316057809948,
+          3.3912043459599817,
+          2.494104671896426,
+          1.6930709186419346,
+          1.5087452585553656,
+          1.4448662485331423,
+          1.2770126337349748,
+          1.0083178411415739,
+          0.9330634940383578,
+          0.5290430812468517,
+          0.4229220833861608,
+          0.3052602466581882,
+          0.2728696784134647,
+          0.16599411783880907
+        ],
+        "rank": 16,
+        "state_singular_values": [
+          20.43863097256757,
+          12.387124015566991,
+          4.5991156522648415,
+          1.5608692459424491,
+          1.4896841128440235,
+          1.4173599399388628,
+          1.403015923732294,
+          1.0707653491794535,
+          1.013750120448381,
+          0.9999999999999267,
+          0.6175728302234531,
+          0.23547579740436603,
+          0.10114771724488573
+        ],
+        "state_rank": 13,
+        "unknown_count": 22,
+        "nullity_lower_bound": 6
+      },
+      {
+        "singular_values": [
+          20.438653975878054,
+          12.387392975753599,
+          4.609316057695717,
+          3.391204345937048,
+          2.494104671881588,
+          1.6930709140433085,
+          1.5087452235250922,
+          1.4448662386035818,
+          1.2770126311814918,
+          1.0083178413792395,
+          0.9330634895303205,
+          0.5290430802488509,
+          0.42292208282599747,
+          0.3052602466558912,
+          0.2728696783449199,
+          0.16599412210043815
+        ],
+        "rank": 16,
+        "state_singular_values": [
+          20.438630972546786,
+          12.387124015562268,
+          4.599115652295597,
+          1.5608692450486357,
+          1.4896840775462894,
+          1.4173599390672362,
+          1.4030159222404066,
+          1.070765348665639,
+          1.0137501201483803,
+          1.000000000004148,
+          0.6175728302174593,
+          0.23547579757049322,
+          0.10114771733775922
+        ],
+        "state_rank": 13,
+        "unknown_count": 22,
+        "nullity_lower_bound": 6
+      },
+      {
+        "singular_values": [
+          20.438653975442616,
+          12.387392975446538,
+          4.609316057743583,
+          3.3912043460431973,
+          2.4941046719106232,
+          1.6930709139899285,
+          1.5087452232115144,
+          1.4448662384892237,
+          1.2770126311542942,
+          1.0083178414058083,
+          0.9330634895065526,
+          0.529043080253146,
+          0.42292208281679267,
+          0.3052602466517787,
+          0.27286967836039266,
+          0.16599412218207868
+        ],
+        "rank": 16,
+        "state_singular_values": [
+          20.438630972111344,
+          12.387124015255232,
+          4.599115652342493,
+          1.5608692450131307,
+          1.4896840772289468,
+          1.4173599390442089,
+          1.403015922246629,
+          1.0707653486499247,
+          1.0137501201490395,
+          1.0000000000180833,
+          0.6175728302186883,
+          0.2354757975655896,
+          0.1011477173424637
+        ],
+        "state_rank": 13,
+        "unknown_count": 22,
+        "nullity_lower_bound": 6
+      }
+    ],
+    "compressor_pressure_ratios": [
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        1.001,
+        1.002,
+        1.003
+      ]
+    ],
+    "compressor": [
+      {
+        "singular_values": [
+          4.090572619655476,
+          0.05874179818606624
+        ],
+        "condition_number": 69.63648962019305,
+        "analytic_max_error": 9.197020922613319e-11,
+        "rank_with_unobserved_cp": 2
+      },
+      {
+        "singular_values": [
+          0.003595952331729591,
+          1.1004856328742555e-07
+        ],
+        "condition_number": 32676.04977574909,
+        "analytic_max_error": 4.963457867369209e-12,
+        "rank_with_unobserved_cp": 2
+      }
+    ],
+    "product_invariance_error": 2.3283064365386963e-10,
+    "product_singular_values": [
+      5.339662910708878,
+      4.976625610712814e-16
+    ],
+    "matlab_version": "24.1.0.3303086 (R2024a) Update 9",
+    "new_tests": {
+      "passed": 11,
+      "failed": 0,
+      "incomplete": 0
+    },
+    "level0_tests": {
+      "passed": 12,
+      "failed": 0,
+      "incomplete": 0
+    }
+  },
+  "python_regression": {
+    "passed": 128,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 39.1,
+    "command": ".venv/validation/Scripts/python.exe -B -m pytest -p no:cacheprovider -ra tests research_framework/tests/m3",
+    "evidence": "Recovered completed session 36206 exit 0; existing runpy warning"
+  },
+  "preservation": {
+    "baseline_files_verified_before_status_updates": 854,
+    "m2_inventory_entries": 771,
+    "mismatches": [],
+    "preservation_tree_comparison": "dataset ZIP framework legacy: no differences",
+    "unrelated_files_preserved": [
+      "README.md",
+      "docs/m3-engineering-design-review.md"
+    ],
+    "external_backup": "not inspected"
+  },
+  "artifact_sha256": {
+    "artifacts/m3-level1a-v1/matlab/verification.json": "6872f09d82390616999b351999f999ffca347fd8c7b0b1b1931b11ea3b43222b"
+  },
+  "source_sha256": {
+    "matlab/m3_level1a/+m3l1a/assessment.m": "44fbd3883ef21c8ded7dd10c52f633ed9e2ca29503bb47b16667f5c1641311a2",
+    "matlab/m3_level1a/+m3l1a/component.m": "997d47a613495a689cc5f0c4bd94f52c05117056716494b002674bc810c369fb",
+    "matlab/m3_level1a/+m3l1a/fixture.m": "ce2a1dad3515a717019c57efee6893b4395703b552f0eac46c2ab64b82f9d087",
+    "matlab/m3_level1a/+m3l1a/jacobian.m": "7fbd84bf62f18f2a554d54a03b86a60f047af84ffc0b38a9c3b06f21347bc345",
+    "matlab/m3_level1a/+m3l1a/residuals.m": "d1a6b823a9f69163d930f9aac07864e829d2f250e0be4f04b854ed23b4fb6501",
+    "matlab/m3_level1a/run_verification.m": "bcae819a9b82da95555f9420135568cd5646023bb9bd578b3c16ee3bea12db7e",
+    "matlab/m3_level1a/tests/test_level1a.m": "b06d28ecc70ec9a689022c259024a1c871b0de9e84dbc59881c366674149c4ae"
+  },
+  "acceptance": "Bounded Level 1A formulation and synthetic verification complete; physical identification and Level 1B blocked pending independent references and authorisation"
+}
